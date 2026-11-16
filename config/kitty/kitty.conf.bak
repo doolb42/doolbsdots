@@ -1,0 +1,11 @@
+# Avoid interfering with input keys
+allow_remote_control yes
+disable_ligatures always
+
+font_family JetBrainsMono Nerd Font
+
+
+# BEGIN_KITTY_THEME
+# kanagawabones
+include current-theme.conf
+# END_KITTY_THEME
