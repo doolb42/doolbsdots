@@ -56,7 +56,7 @@ require("lazy").setup({
     "gruvw/strudel.nvim",
     build = "npm install && npm install --no-save puppeteer@^26 && npx puppeteer browsers install chrome",
     config = function()
-      require("strudel").setup()
+      require("strudel").setup({ browser_exec_path = vim.fn.expand("~/doolbsdots/local/bin/strudel-chrome") })
       -- Keymaps (<leader> is \ by default in your config)
       vim.keymap.set("n", "<leader>sl", ":StrudelLaunch<CR>", { desc = "Strudel launch" })
       vim.keymap.set("n", "<leader>st", ":StrudelToggle<CR>", { desc = "Strudel play/stop" })

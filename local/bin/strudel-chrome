@@ -1,0 +1,9 @@
+#!/bin/sh
+# strudel-chrome: the browser strudel.nvim launches (browser_exec_path in nvim/init.lua).
+# Runs Puppeteer's Chrome natively on Wayland with GPU acceleration on the display GPU.
+# (Not prime-run: on the XPS, Chrome's GPU process crashes when it renders on the NVIDIA chip,
+#  then Chrome turns acceleration off entirely.)
+chrome=$(ls -d "$HOME"/.cache/puppeteer/chrome/linux-*/chrome-linux64/chrome 2>/dev/null | sort -V | tail -1)
+[ -x "$chrome" ] || { echo "strudel-chrome: no Puppeteer Chrome in ~/.cache/puppeteer" >&2; exit 1; }
+exec "$chrome" --ozone-platform=wayland --ignore-gpu-blocklist --enable-gpu-rasterization \
+  --disable-features=Vulkan "$@"
