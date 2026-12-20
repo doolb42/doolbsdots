@@ -149,6 +149,7 @@ hl.bind(mod .. " + Q",             hl.dsp.window.close())
 hl.bind(mod .. " + SPACE",         hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + SHIFT + E",     hl.dsp.exit())
+hl.bind(mod .. " + Escape",        hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mod .. " + F",             hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind(mod .. " + SHIFT + F",     hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 
