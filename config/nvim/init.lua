@@ -54,7 +54,7 @@ require("lazy").setup({
     -- Strudel
   {
     "gruvw/strudel.nvim",
-    build = "npm install",
+    build = "npm install && npm install --no-save puppeteer@^26 && npx puppeteer browsers install chrome",
     config = function()
       require("strudel").setup()
       -- Keymaps (<leader> is \ by default in your config)
