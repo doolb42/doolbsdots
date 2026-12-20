@@ -50,6 +50,21 @@ require("lazy").setup({
   --LaTeX
   { "lervag/vimtex" },
   { "kdheepak/cmp-latex-symbols" },
+
+    -- Strudel
+  {
+    "gruvw/strudel.nvim",
+    build = "npm install",
+    config = function()
+      require("strudel").setup()
+      -- Keymaps (<leader> is \ by default in your config)
+      vim.keymap.set("n", "<leader>sl", ":StrudelLaunch<CR>", { desc = "Strudel launch" })
+      vim.keymap.set("n", "<leader>st", ":StrudelToggle<CR>", { desc = "Strudel play/stop" })
+      vim.keymap.set("n", "<leader>su", ":StrudelUpdate<CR>", { desc = "Strudel update" })
+      vim.keymap.set("n", "<leader>ss", ":StrudelStop<CR>",   { desc = "Strudel stop" })
+      vim.keymap.set("n", "<leader>sq", ":StrudelQuit<CR>",   { desc = "Strudel quit" })
+    end,
+  },
 })
 
 -- =============== UI SETUP ===============
@@ -59,7 +74,7 @@ require("lualine").setup()
 
 -- =============== TREESITTER ===============
 require("nvim-treesitter.configs").setup({
-  ensure_installed = { "c", "cpp", "lua", "python", "vim", "bash", "json" },
+  ensure_installed = { "c", "cpp", "lua", "python", "vim", "bash", "json", "javascript" },
   highlight = { enable = true },
 })
 

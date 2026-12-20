@@ -105,17 +105,27 @@ source $ZSH/oh-my-zsh.sh
 #
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
-eval "$(pyenv init -)"
-eval "$(pyenv virtualenv-init -)"
+command -v pyenv >/dev/null && eval "$(pyenv init --path)"
+command -v pyenv >/dev/null && eval "$(pyenv init -)"
+command -v pyenv >/dev/null && eval "$(pyenv virtualenv-init -)"
 
 export PATH="$HOME/.pyenv/versions/3.12.8/bin:$PATH"
 
-export STEAM_USERNAME="Blood_Stream"
-export STEAM_PASSWORD="REDACTED"
 export EDITOR="nvim"
 export VISUAL="nvim"
 
 alias nvim-server="nvim --listen 127.0.0.1:2006"
 
 setopt globdots
+
+# ssh shortcuts
+alias hami='kitten ssh -t operator@hami-pi "tmux new -A -s main"'
+alias starlet='kitten ssh operator@100.78.162.93'
+
+# per-machine extras: config/zsh/hosts/<hostname>.zsh (found next to this file, through the ~/.zshrc link)
+_zsh_host_file="${${(%):-%x}:A:h}/zsh/hosts/${HOST%%.*}.zsh"
+[[ -f $_zsh_host_file ]] && source $_zsh_host_file
+unset _zsh_host_file
+
+# secrets (passwords, tokens) live here and never go in git
+[[ -f ~/.zsh_secrets ]] && source ~/.zsh_secrets

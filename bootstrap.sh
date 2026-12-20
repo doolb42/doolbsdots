@@ -14,7 +14,7 @@ sudo pacman -Syu --needed \
   dolphin kservice archlinux-xdg-menu \
   pipewire pipewire-pulse pipewire-alsa wireplumber mpd \
   ttf-jetbrains-mono-nerd ttf-iosevka-nerd noto-fonts noto-fonts-emoji \
-  clang pyright lua-language-server
+  clang pyright lua-language-server nodejs npm
 
 # ---- yay + things that may live in the AUR ----
 if ! command -v yay >/dev/null; then
