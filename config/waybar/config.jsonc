@@ -3,10 +3,10 @@
     "spacing": 5,
 
     "modules-left": [
-        
         "group/power",
         "group/Utilities",
         "group/workspaces",
+        "group/performance",
         "mpris",
         "custom/cava"
     ],
@@ -14,7 +14,6 @@
         "group/windows"
     ],
     "modules-right": [
-        "group/cpuram",
         "group/system"
     ],
 
@@ -73,7 +72,6 @@
             "custom/arch",
             "idle_inhibitor",
             "custom/split",
-            "custom/btop",
             "custom/clipboard",
             "custom/themeswitcher",
             "custom/updates",
@@ -88,8 +86,8 @@
     "custom/btop": {
         "format": "󰓅",
         "tooltip": true,
-        "tooltip-format": "System monitor",
-        "on-click": "kitty -e btop"
+        "tooltip-format": "Left: show/hide stats · Right: btop",
+        "on-click-right": "kitty -e btop"
     },
     "custom/clipboard": {
         "format": "󰅍",
@@ -219,41 +217,53 @@
         "all-outputs": true
     },
 
-    "group/cpuram": {
+    "group/performance": {
         "orientation": "horizontal",
         "modules": [
             "custom/openbracket",
+            "group/cpuram",
+            "custom/closebracket"
+        ]
+    },
+    "group/cpuram": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 300,
+            "click-to-reveal": true,
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "custom/btop",
             "cpu",
             "custom/split",
             "memory",
             "custom/split",
             "disk",
-            //"custom/split",
-            //"temp",
-            "custom/closebracket"
+            "custom/split",
+            "temperature"
         ]
     },
     "cpu": {
-        "format": "CPU:{usage}%",
+        "format": "CPU:{usage:02}%",
         "tooltip": false,
         "interval": 2,
         "on-click": "kitty -e btop"
     },
     "memory": {
-        "format": "RAM:{}%",
+        "format": "RAM:{percentage:02}%",
         "tooltip": false,
         "interval": 2,
         "on-click": "kitty -e btop"
     },
-    "disk": { 
-        "format": "DISK: {percentage_used}%",
+    "disk": {
+        "format": "DISK: {percentage_used:02}%",
         "tooltip": false,
         "interval": 2,
         "on-click": "kitty -e btop"
-
     },
-    "temp": { 
-        "format": "TEMP: {temperatureC}°C", 
+    "temperature": {
+        "format": "TEMP:{temperatureC:02}°C",
+        "format-critical": "TEMP:<span color='#B05A5A'>{temperatureC:02}</span>°C",
         "critical-threshold": 80,
         "tooltip": false,
         "interval": 2,
@@ -271,10 +281,13 @@
             "hyprland/language",
             "custom/split",
             "keyboard-state",
+            "battery",
+            "custom/split",
+            "wireplumber",
             "custom/split",
             "network",
             "custom/split",
-            "custom/vpn",
+            "custom/bluetooth",
             "custom/split",
             "custom/notification",
             "custom/closebracket"
@@ -300,6 +313,32 @@
         },
         "interval": 1
       },
+    "battery": {
+        "interval": 30,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity:03}%",
+        "format-warning": "<span color='#D08B57'>{icon}</span> {capacity:03}%",
+        "format-critical": "<span color='#B05A5A'>{icon}</span> {capacity:03}%",
+        "format-charging": "<span color='#BFAA80'>󰂄</span> {capacity:03}%",
+        "format-plugged": "<span color='#BFAA80'>󰚥</span> {capacity:03}%",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip": true,
+        "tooltip-format": "{timeTo}\nPower draw: {power:.1f}W"
+    },
+    "wireplumber": {
+        "format": "{icon} {volume:03}%",
+        "format-muted": "󰝟 MUTE",
+        "format-icons": ["󰕿", "󰖀", "󰕾"],
+        "tooltip": true,
+        "tooltip-format": "{node_name}: {volume}%\nScroll: volume · Left: mute · Right: mixer",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "on-scroll-up": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+    },
     "network": {
         "format": "{ifname}",
         "format-wifi": " {essid} ({signalStrength}%)",
@@ -314,11 +353,17 @@
         "on-click-right": "nm-connection-editor"
       },
     "custom/bluetooth": {
-        "format": "{}",
-        "exec": "~/.config/waybar/scripts/bluetooth_status.sh",
-        "interval": 5,
-        "on-click": "blueman-manager"
+     "exec": "~/.config/waybar/scripts/bluetooth.sh status",
+            "return-type": "json",
+        "format": "{text}",
+        "interval": 10,
+        "signal": 8,
+        "tooltip": true,
+        "on-click": "~/.config/waybar/scripts/bluetooth.sh toggle",
+        "on-click-right": "~/.config/waybar/scripts/bluetooth.sh menu",
+        "on-click-middle": "~/.config/waybar/scripts/bluetooth.sh power"
     },
+    
     "idle_inhibitor": {
         "format": "󰶴",
         "format-icons": {

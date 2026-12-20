@@ -1,6 +1,6 @@
 -- doolb's Hyprland config (Lua, Hyprland 0.55+)
--- Converted from the old hyprland.conf. Works on both the NVIDIA desktop
--- (DP-2 + HDMI-A-2) and the ThinkPad X280 (Intel, eDP-1).
+-- Shared by every machine. Anything that only applies to one machine
+-- (monitors, workspaces, GPU env vars) lives in hosts/<hostname>.lua.
 
 ------------------
 ---- HELPERS -----
@@ -12,8 +12,6 @@ local function file_exists(path)
     return false
 end
 
-local has_nvidia = file_exists("/proc/driver/nvidia/version")
-
 ---------------------------
 ---- ENVIRONMENT VARS -----
 ---------------------------
@@ -22,37 +20,35 @@ hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 -- fixes the "open with" problem using dolphin + hyprland
 hl.env("XDG_MENU_PREFIX", "arch-")
 
-if has_nvidia then
-    hl.env("LIBVA_DRIVER_NAME", "nvidia")
-    hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-    hl.env("GBM_BACKEND", "nvidia")
-    hl.env("WLR_NO_HARDWARE_CURSORS", "1")
-    -- these two were in the old config; they force X11/XCB for Qt apps.
-    -- Kept for the desktop only. Try removing them if Qt apps look blurry.
-    hl.env("XDG_SESSION_TYPE", "x11")
-    hl.env("QT_QPA_PLATFORM", "xcb")
-end
-
 ------------------
 ---- MONITORS ----
 ------------------
 
--- Desktop: RIGHT monitor (main)
-hl.monitor({ output = "DP-2",     mode = "1920x1080@144", position = "1920x0", scale = 1 })
--- Desktop: LEFT monitor (secondary)
-hl.monitor({ output = "HDMI-A-2", mode = "1920x1080@60",  position = "0x0",    scale = 1 })
--- Anything else (laptop screen, random external monitors)
+-- Machine-specific monitors are in hosts/<hostname>.lua.
+-- This rule catches everything else (laptop screens, random external monitors):
 hl.monitor({ output = "",         mode = "preferred",     position = "auto",   scale = 1 })
 
---------------------
----- WORKSPACES ----
---------------------
+----------------------------
+---- PER-MACHINE CONFIG ----
+----------------------------
 
-for i = 1, 4 do
-    hl.workspace_rule({ workspace = tostring(i), monitor = "DP-2" })
+-- Loads hosts/<hostname>.lua (e.g. hosts/sxps.lua on the XPS).
+-- A machine with no file of its own gets hosts/tower.lua, the original desktop setup.
+local function read_hostname()
+    local f = io.open("/etc/hostname", "r")
+    if not f then return "" end
+    local h = f:read("*l") or ""
+    f:close()
+    return (h:gsub("%s+", ""))
 end
-for i = 5, 6 do
-    hl.workspace_rule({ workspace = tostring(i), monitor = "HDMI-A-2" })
+
+local config_dir = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr"
+local host = read_hostname()
+
+if host ~= "" and file_exists(config_dir .. "/hosts/" .. host .. ".lua") then
+    require("hosts/" .. host)
+else
+    require("hosts/tower")
 end
 
 ------------------

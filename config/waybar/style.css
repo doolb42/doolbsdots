@@ -150,6 +150,8 @@ button {
 #battery,
 #cpu,
 #memory,
+#disk,
+#temperature,
 #custom-clipboard,
 #custom-bluetooth,
 #network {
@@ -194,24 +196,6 @@ button {
   color: @text;
 }
 
-#battery.charging,
-#battery.plugged {
-  background-color: @focused2 ;
-  color: @background;
-}
-
-#battery.critical:not(.charging) {
-  background-color: @urgent;
-  color: @text;
-  animation: blink 0.5s steps(12) infinite alternate;
-}
-
-@keyframes blink {
-  to {
-    background-color: @second-background;
-    color: @text;
-  }
-}
 #custom-btop,
 #custom-clipboard {
     padding: 0 10px;
